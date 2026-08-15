@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>检验业务设备路由发布管理系统 · 概览</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="page-title">检验业务设备路由发布管理系统</h1>
+      <span class="subtitle" id="page-subtitle">设备台账 · 部署记录 · 审计日志</span>
+    </div>
+    <div class="locale-switcher">
+      <label>语言：</label>
+      <select id="locale-select">
+        <option value="zh-CN" selected>简体中文</option>
+        <option value="en-US">English（占位）</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview" role="tab">概览</button>
+    <button class="tab" data-tab="devices" role="tab">设备</button>
+    <button class="tab" data-tab="deployments" role="tab">部署</button>
+    <button class="tab" data-tab="audit" role="tab">审计</button>
+  </nav>
+
+  <main class="content">
+    <!-- 概览 tab -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      <div class="cards">
+        <div class="card">
+          <div class="card-label" data-i18n="devices.summary.total">设备总数</div>
+          <div class="card-value" id="stat-total">—</div>
+        </div>
+        <div class="card status-online">
+          <div class="card-label" data-i18n="devices.summary.online">在线</div>
+          <div class="card-value" id="stat-online">—</div>
+        </div>
+        <div class="card status-degraded">
+          <div class="card-label" data-i18n="devices.summary.degraded">降级</div>
+          <div class="card-value" id="stat-degraded">—</div>
+        </div>
+        <div class="card status-offline">
+          <div class="card-label" data-i18n="devices.summary.offline">离线</div>
+          <div class="card-value" id="stat-offline">—</div>
+        </div>
+        <div class="card status-starting">
+          <div class="card-label" data-i18n="devices.summary.starting">启动中</div>
+          <div class="card-value" id="stat-starting">—</div>
+        </div>
+      </div>
+
+      <h2 data-i18n="deployments.title">最近部署</h2>
+      <div class="table-wrap">
+        <table id="recent-deployments">
+          <thead>
+            <tr>
+              <th data-i18n="deployments.fields.ts">时间</th>
+              <th data-i18n="deployments.fields.asset_id">设备编号</th>
+              <th data-i18n="deployments.fields.action">动作</th>
+              <th data-i18n="deployments.fields.status">结果</th>
+              <th data-i18n="deployments.fields.snapshot_hash">快照哈希</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="5" class="empty" data-i18n="deployments.loading">加载中...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 设备 tab -->
+    <section id="tab-devices" class="tab-panel" role="tabpanel">
+      <h2 data-i18n="devices.title">设备台账</h2>
+      <div class="filter-row">
+        <label>
+          <span data-i18n="devices.fields.status">状态</span>：
+          <select id="device-status-filter">
+            <option value="">全部</option>
+            <option value="online" data-i18n="devices.status_label.online">在线</option>
+            <option value="degraded" data-i18n="devices.status_label.degraded">降级</option>
+            <option value="offline" data-i18n="devices.status_label.offline">离线</option>
+            <option value="starting" data-i18n="devices.status_label.starting">启动中</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="devices.fields.protocol">协议</span>：
+          <select id="device-protocol-filter">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <button id="device-refresh" class="btn-secondary">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table id="devices-table">
+          <thead>
+            <tr>
+              <th data-i18n="devices.fields.asset_id">设备编号</th>
+              <th data-i18n="devices.fields.model">型号</th>
+              <th data-i18n="devices.fields.protocol">协议</th>
+              <th data-i18n="devices.fields.status">状态</th>
+              <th data-i18n="devices.fields.last_heartbeat">最后心跳</th>
+              <th data-i18n="devices.fields.last_data">最后数据</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="empty" data-i18n="devices.loading">加载中...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 部署 tab -->
+    <section id="tab-deployments" class="tab-panel" role="tabpanel">
+      <h2 data-i18n="deployments.title">部署记录</h2>
+      <div class="table-wrap">
+        <table id="deployments-table">
+          <thead>
+            <tr>
+              <th data-i18n="deployments.fields.ts">时间</th>
+              <th data-i18n="deployments.fields.asset_id">设备编号</th>
+              <th data-i18n="deployments.fields.action">动作</th>
+              <th data-i18n="deployments.fields.status">结果</th>
+              <th data-i18n="deployments.fields.snapshot_hash">快照哈希</th>
+              <th data-i18n="deployments.fields.error">错误</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="empty" data-i18n="deployments.loading">加载中...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 审计 tab -->
+    <section id="tab-audit" class="tab-panel" role="tabpanel">
+      <h2 data-i18n="audit.title">审计日志</h2>
+      <h3 data-i18n="audit.tabs.pending">待确认</h3>
+      <div class="table-wrap">
+        <table id="pending-table">
+          <thead>
+            <tr>
+              <th data-i18n="audit.fields.id">编号</th>
+              <th data-i18n="audit.fields.op_type">操作类型</th>
+              <th data-i18n="audit.fields.asset_id">设备编号</th>
+              <th data-i18n="audit.fields.requested_by">发起人</th>
+              <th data-i18n="audit.fields.requested_at">发起时间</th>
+              <th data-i18n="audit.fields.reason">原因</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="empty" data-i18n="audit.loading">加载中...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="banner" class="banner hidden" role="alert"></div>
+
+  <footer class="footer">
+    <span>设备路由发布管理 · Phase 4 · 仅展示脱敏台账与审计摘要</span>
+  </footer>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

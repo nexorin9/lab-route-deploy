@@ -1,0 +1,14 @@
+# 脱敏样例：便携式监护仪-N → EMR（MQTT）
+
+asset_id: EQ-2024-0007
+model: 便携式监护仪-N
+protocol: mqtt
+endpoint:
+  host: 10.0.2.27
+  port: 1883
+  transport: mqtt
+target_system: EMR
+target_adapter: fhir-r5
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0007-normal.bin

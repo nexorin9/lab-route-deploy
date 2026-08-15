@@ -1,0 +1,13 @@
+# 脱敏样例：糖化血红蛋白仪-L → LIS（HL7 v2 MLLP）
+
+asset_id: EQ-2024-0005
+model: 糖化血红蛋白仪-L
+protocol: hl7v2-mllp
+endpoint:
+  host: 10.0.1.25
+  port: 6661
+target_system: LIS
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0005-normal.bin

@@ -1,0 +1,13 @@
+# 脱敏样例：凝血分析仪-M → LIS（ASTM E1394）
+
+asset_id: EQ-2024-0006
+model: 凝血分析仪-M
+protocol: astm-e1394
+endpoint:
+  host: 10.0.1.26
+  port: 5000
+target_system: LIS
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0006-normal.bin

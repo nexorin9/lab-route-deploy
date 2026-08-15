@@ -1,0 +1,35 @@
+{
+  "title": "设备台账",
+  "tabs": {
+    "overview": "概览",
+    "list": "设备清单"
+  },
+  "fields": {
+    "asset_id": "设备编号",
+    "model": "型号",
+    "protocol": "协议",
+    "status": "状态",
+    "last_heartbeat": "最后心跳",
+    "last_data": "最后数据",
+    "snapshot_hash": "最近快照"
+  },
+  "filter_label": {
+    "protocol": "协议"
+  },
+  "status_label": {
+    "starting": "启动中",
+    "online": "在线",
+    "degraded": "降级",
+    "offline": "离线"
+  },
+  "summary": {
+    "total": "设备总数",
+    "online": "在线",
+    "degraded": "降级",
+    "offline": "离线",
+    "starting": "启动中"
+  },
+  "empty": "暂无设备",
+  "loading": "加载中...",
+  "error": "加载失败"
+}

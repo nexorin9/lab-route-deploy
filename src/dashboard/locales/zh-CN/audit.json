@@ -1,0 +1,32 @@
+{
+  "title": "审计日志",
+  "tabs": {
+    "pending": "待确认",
+    "all": "全部事件"
+  },
+  "fields": {
+    "id": "编号",
+    "op_type": "操作类型",
+    "asset_id": "设备编号",
+    "requested_by": "发起人",
+    "requested_at": "发起时间",
+    "status": "状态",
+    "reason": "原因"
+  },
+  "op_label": {
+    "rollback": "回滚",
+    "target_change": "目标变更"
+  },
+  "status_label": {
+    "pending": "待确认",
+    "confirmed": "已确认",
+    "cancelled": "已取消"
+  },
+  "actions": {
+    "confirm": "确认",
+    "cancel": "取消"
+  },
+  "empty": "暂无待确认事项",
+  "loading": "加载中...",
+  "error": "加载失败"
+}

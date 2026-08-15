@@ -1,0 +1,85 @@
+# 设备资产主数据只读视图（asset-master.yaml）
+#
+# 由设备科维护；本仓库只读加载。任何 manifest 的 asset_id 必须在本表内。
+# 字段说明：
+#   - asset_id: EQ-YYYY-NNNN，固定格式
+#   - model:    厂商型号（脱敏描述，非厂商真实型号）
+#   - protocol: 与 src/core/manifest/schema.ts PROTOCOL_KINDS 对齐
+#   - location: 装机位置（科室 / 楼栋 / 房间），仅描述性
+#   - vendor:   厂商分类
+#   - installed_at: ISO 8601 装机日期（占位，非真实日期）
+#
+# 本文件为脱敏样例，不含真实患者 / 真实厂商型号 / 真实安装日期。
+
+version: 1
+
+entries:
+  - asset_id: EQ-2024-0001
+    model: 临床生化分析仪-A
+    protocol: hl7v2-mllp
+    location: 检验科-生化室-01
+    vendor: 体外诊断-A
+    installed_at: 2024-01-15
+
+  - asset_id: EQ-2024-0002
+    model: 血球分析仪-B
+    protocol: hl7v2-mllp
+    location: 检验科-临检室-02
+    vendor: 体外诊断-B
+    installed_at: 2024-02-20
+
+  - asset_id: EQ-2024-0003
+    model: 免疫分析仪-C
+    protocol: astm-e1394
+    location: 检验科-免疫室-01
+    vendor: 体外诊断-C
+    installed_at: 2024-03-10
+
+  - asset_id: EQ-2024-0004
+    model: 电化学发光分析仪-K
+    protocol: hl7v2-mllp
+    location: 检验科-免疫室-02
+    vendor: 体外诊断-K
+    installed_at: 2024-04-05
+
+  - asset_id: EQ-2024-0005
+    model: 糖化血红蛋白仪-L
+    protocol: hl7v2-mllp
+    location: 检验科-临检室-03
+    vendor: 体外诊断-L
+    installed_at: 2024-05-12
+
+  - asset_id: EQ-2024-0006
+    model: 凝血分析仪-M
+    protocol: astm-e1394
+    location: 检验科-临检室-04
+    vendor: 体外诊断-M
+    installed_at: 2024-06-08
+
+  - asset_id: EQ-2024-0007
+    model: 便携式监护仪-N
+    protocol: mqtt
+    location: 重症医学科-床旁-01
+    vendor: 床旁-N
+    installed_at: 2024-07-01
+
+  - asset_id: EQ-2024-0008
+    model: 离心机-O
+    protocol: modbus-tcp
+    location: 检验科-预处理-02
+    vendor: 前处理-O
+    installed_at: 2024-08-22
+
+  - asset_id: EQ-2024-0009
+    model: PCR 仪-I
+    protocol: hl7v2-mllp
+    location: 检验科-分子诊断室-01
+    vendor: 分子诊断-I
+    installed_at: 2024-09-18
+
+  - asset_id: EQ-2024-0010
+    model: 凝血分析仪-J
+    protocol: hl7v2-mllp
+    location: 检验科-临检室-05
+    vendor: 体外诊断-J
+    installed_at: 2024-10-30

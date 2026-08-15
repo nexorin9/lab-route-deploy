@@ -1,0 +1,37 @@
+# docker-compose — 本地起 API + 可选 Redis（profile opt-in）
+# 默认只起 app；REDIS_URL 留空时 BufferQueue 走内存实现。
+# 启动 redis：`docker compose --profile with-redis up`
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lab-route-deploy:0.1.0
+    container_name: lab-route-deploy
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${API_PORT:-8781}:8781"
+      - "${DASHBOARD_PORT:-8780}:8780"
+    volumes:
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8781/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: lab-route-deploy-redis
+    profiles: ["with-redis"]
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5

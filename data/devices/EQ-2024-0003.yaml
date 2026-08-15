@@ -1,0 +1,13 @@
+# 脱敏样例：免疫分析仪-C → LIS（ASTM E1394）
+
+asset_id: EQ-2024-0003
+model: 免疫分析仪-C
+protocol: astm-e1394
+endpoint:
+  host: 10.0.1.23
+  port: 5000
+target_system: LIS
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0003.bin

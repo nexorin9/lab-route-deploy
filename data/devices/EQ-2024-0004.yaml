@@ -1,0 +1,13 @@
+# 脱敏样例：电化学发光分析仪-K → HIS（HL7 v2 MLLP）
+
+asset_id: EQ-2024-0004
+model: 电化学发光分析仪-K
+protocol: hl7v2-mllp
+endpoint:
+  host: 10.0.1.24
+  port: 6661
+target_system: HIS
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0004-normal.bin

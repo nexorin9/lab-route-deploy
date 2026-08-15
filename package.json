@@ -1,0 +1,46 @@
+{
+  "name": "lab-route-deploy",
+  "version": "0.1.0",
+  "description": "检验业务设备路由发布管理系统：声明驱动的设备协议路由发布流水线",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/cli/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "lint": "eslint src tests",
+    "format": "prettier --write src tests",
+    "demo:golden": "vitest run tests/integration/golden.e2e.test.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0",
+    "commander": "^12.1.0",
+    "dicom-parser": "^1.8.21",
+    "mqtt": "^5.10.1",
+    "modbus-serial": "^4.2.1",
+    "better-sqlite3": "^12.0.0",
+    "zod": "^3.23.8",
+    "dotenv": "^16.4.5",
+    "cli-table3": "^0.6.5",
+    "yaml": "^2.5.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "@types/node": "^22.7.0",
+    "@types/better-sqlite3": "^7.6.11",
+    "typescript-eslint": "^8.8.0",
+    "eslint": "^9.12.0",
+    "prettier": "^3.3.3"
+  }
+}

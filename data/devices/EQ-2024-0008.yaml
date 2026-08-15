@@ -1,0 +1,14 @@
+# 脱敏样例：离心机-O → EDGE_GATEWAY（Modbus TCP）
+
+asset_id: EQ-2024-0008
+model: 离心机-O
+protocol: modbus-tcp
+endpoint:
+  host: 10.0.3.28
+  port: 502
+  transport: tcp
+target_system: EDGE_GATEWAY
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0008-normal.bin

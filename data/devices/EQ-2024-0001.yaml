@@ -1,0 +1,14 @@
+# 脱敏样例：临床生化分析仪-A → HIS（HL7 v2 MLLP）
+# 字段含义见 src/core/manifest/schema.ts
+
+asset_id: EQ-2024-0001
+model: 临床生化分析仪-A
+protocol: hl7v2-mllp
+endpoint:
+  host: 10.0.1.21
+  port: 6661
+target_system: HIS
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  path: ../samples/eq0001.hl7

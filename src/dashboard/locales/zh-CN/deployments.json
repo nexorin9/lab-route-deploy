@@ -1,0 +1,38 @@
+{
+  "title": "部署记录",
+  "tabs": {
+    "recent": "最近部署"
+  },
+  "fields": {
+    "ts": "时间",
+    "asset_id": "设备编号",
+    "action": "动作",
+    "status": "结果",
+    "snapshot_hash": "快照哈希",
+    "stage": "阶段",
+    "error": "错误"
+  },
+  "action_label": {
+    "deploy": "上线",
+    "rollback": "回滚",
+    "confirm": "确认",
+    "cancel": "取消",
+    "sample_ack": "样本ACK",
+    "manifest_freeze": "快照冻结",
+    "protocol_detected": "协议识别",
+    "runtime_started": "运行时启动",
+    "runtime_stopped": "运行时停止",
+    "heartbeat_missing": "心跳缺失",
+    "error": "异常"
+  },
+  "status_label": {
+    "ok": "成功",
+    "error": "失败",
+    "pending": "待确认",
+    "confirmed": "已确认",
+    "cancelled": "已取消"
+  },
+  "empty": "暂无部署记录",
+  "loading": "加载中...",
+  "error": "加载失败"
+}

@@ -1,0 +1,49 @@
+# Environment
+.env
+.env.local
+.env.*.local
+venv/
+.venv/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+target/
+
+# Runtime data
+data/runtime/
+logs/
+tmp/
+temp/
+.cache/
+
+# Python caches (safety)
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+
+# Logs / temp files
+*.log
+*.tmp
+*.temp
+
+# Round metadata (must NOT enter project)
+score.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# qrcode.jpg is intentionally NOT ignored

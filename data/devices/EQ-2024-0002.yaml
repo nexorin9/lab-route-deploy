@@ -1,0 +1,13 @@
+# 脱敏样例：血球分析仪-B → LIS（HL7 v2 MLLP）
+
+asset_id: EQ-2024-0002
+model: 血球分析仪-B
+protocol: hl7v2-mllp
+endpoint:
+  host: 10.0.1.22
+  port: 6661
+target_system: LIS
+target_adapter: hl7v2-mllp
+version: 1.0.0
+sample_payload:
+  inline: "MSH|^~\\&|CBC|B|EMR|HIS|20240115103000||ORU^R01|MSG00001|P|2.5\rPID|||PATID0001^^^MRN||脱敏^患者||19800101|M\rOBR|1|PANEL001|CBC^Complete Blood Count|||20240115102500\r"
